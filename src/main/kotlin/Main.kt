@@ -25,6 +25,13 @@ fun validateNumbers(number: String): Boolean {
     return true
 }
 
+//function validateOperator
+fun validateOperator(operator: String): Boolean {
+    return (!operator.contains("+") || !operator.contains("-") || !operator.contains("*") || !operator.contains(
+        "/"
+    ) || !operator.contains("%"))
+}
+
 fun main() {
     //simple calculator
     println("======================simple calculator======================")
@@ -42,6 +49,7 @@ fun main() {
         if (!validateNumbers(num2)) break
         println("please enter your operator (+,-,*,/,%) : ")
         val operator = readlnOrNull() ?: break
+        if (!validateOperator(operator)) break
         println("your result is ${calculator(num1.toDouble(), num2.toDouble(), operator)}")
     }
 }
