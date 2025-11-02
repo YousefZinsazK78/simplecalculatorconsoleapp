@@ -5,11 +5,11 @@ package org.example
 // after that use when expression conditional to read a lot better
 fun calculator(num1: Double, num2: Double, oprator: String): Double {
     return when (oprator) {
-        "+" -> num1 + num2
-        "-" -> num1 - num2
-        "*" -> num1 * num2
-        "/" -> num1 / num2
-        "%" -> num1 % num2
+        "+"  -> num1 + num2
+        "-"  -> num1 - num2
+        "*"  -> num1 * num2
+        "/"  -> num1 / num2
+        "%"  -> num1 % num2
         else -> 0.0
     }
 }
@@ -22,13 +22,15 @@ fun main() {
     println("       ( + , - , * , / , % )")
     println("======================simple calculator======================")
 
-    while(true) {
+    while (true) {
         println("please enter your number 1 : ")
         val num1 = readlnOrNull() ?: break
+        if (num1.contains("+") || num1.contains("-") || num1.contains("*") || num1.contains("/") || num1.contains("%")) break
         println("please enter your number 2 : ")
         val num2 = readlnOrNull() ?: break
+        if (num2.contains("+") || num2.contains("-") || num2.contains("*") || num2.contains("/") || num2.contains("%")) break
         println("please enter your operator (+,-,*,/,%) : ")
         val operator = readlnOrNull() ?: break
-        println("your result is ${calculator(num1.toDouble(),num2.toDouble(),operator)}")
+        println("your result is ${calculator(num1.toDouble(), num2.toDouble(), operator)}")
     }
 }
